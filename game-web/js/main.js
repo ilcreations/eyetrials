@@ -76,8 +76,13 @@ let last=0;function loop(ms){const dt=Math.min((ms-last)/1000,.1);last=ms;step(d
 
 // Settings
 const form=$('settings');
-function openSettings(){for(const e of form.querySelectorAll('input'))e.type==='checkbox'?e.checked=settings[e.name]:e.checked=settings[e.name]===e.value;form.querySelector('[value=head]').disabled=!hasCamera();form.showModal()}
-form.addEventListener('change',e=>{const i=e.target;settings[i.name]=i.type==='checkbox'?i.checked:i.value;saveSettings();sound.applySettings()});
+const HOW={head:'Head control',touch:matchMedia('(pointer:fine)').matches?'Arrow keys or drag':'Finger drag'};
+// Shows the current choices on every button, on the menu and in the settings.
+function sync(){for(const b of document.querySelectorAll('[data-set]')){b.setAttribute('aria-pressed',settings[b.dataset.set]===b.dataset.val);if(b.dataset.val==='head')b.disabled=!hasCamera()}
+ for(const e of form.querySelectorAll('input'))e.checked=settings[e.name];$('how').textContent=HOW[settings.control]}
+function openSettings(){sync();form.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b||b.disabled)return;settings[b.dataset.set]=b.dataset.val;saveSettings();sync();sound.unlock();sound.play('tap')});
+form.addEventListener('change',e=>{const i=e.target;settings[i.name]=i.checked;saveSettings();sound.applySettings()});
 
 $('gear').onclick=openSettings;$('close').onclick=()=>form.close();
 for(const m in courses)$('go-'+m).onclick=()=>choose(m);
@@ -90,7 +95,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();he
 window.gameBack=()=>{if(form.open)form.close();else if(screen==='home')return false;else if(screen==='play'&&!paused)pause();else home();return true};
 
 if(!draw)$('noGL').hidden=false;
-home();started=true;requestAnimationFrame(loop);
+sync();home();started=true;requestAnimationFrame(loop);
 if('serviceWorker'in navigator&&!native&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 // For automated tests.
 window.dodge={get game(){return game},get screen(){return screen},get paused(){return paused},head,sound,step};
