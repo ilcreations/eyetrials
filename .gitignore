@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Source material that is not part of the site
+ET_short050_dodge-the-walls.mp4
+ET_short050_cover_1080x1920.png
+EyeTrial_Brand_Board_2400x2300.png
