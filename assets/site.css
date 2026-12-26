@@ -61,6 +61,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer nav a { color: inherit; text-decoration: none; padding-block: 6px; }
 footer nav a:hover, footer nav a[aria-current], footer nav button:hover { color: var(--mint); text-decoration: underline; }
 footer nav button { font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer; }
+footer nav button.contact { font-weight: 700; background: linear-gradient(90deg, #2be08a, #b8ff3c); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(120, 255, 90, .55)); }
+footer nav button.contact:hover { color: transparent; filter: drop-shadow(0 0 12px rgba(160, 255, 110, .9)); }
 
 @media (max-width: 480px) {
   .wm { font-size: 20px; }
