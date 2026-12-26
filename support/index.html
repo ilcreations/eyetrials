@@ -9,13 +9,8 @@
 <link rel="canonical" href="https://eyetrial.games/support/">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/site.css">
-<!-- Google tag (Google Analytics): counts visits to the website pages. It is not loaded inside the game (game-web/). -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5R4Q6VXR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Cookie choice, then Google Analytics only if the visitor accepts. Never added inside game-web/. -->
+<script defer src="../assets/analytics.js"></script>
 </head>
 <body>
 <header class="top">
@@ -61,6 +56,7 @@
       <a href="../privacy/">Privacy</a>
       <a href="https://www.instagram.com/eyetrial.ig" rel="noopener">Instagram</a>
       <a href="https://www.youtube.com/@EyeTrial" rel="noopener">YouTube</a>
+      <button type="button" data-cookie-settings>Cookie settings</button>
     </nav>
     <span>All content and games © 2026 Eyetrials LLC</span>
   </div>
