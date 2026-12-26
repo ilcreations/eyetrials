@@ -378,6 +378,33 @@
   footer nav button.contact { font-weight: 700; background: linear-gradient(90deg, #2be08a, #b8ff3c); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(120, 255, 90, .55)); }
   footer nav button.contact:hover { color: transparent; filter: drop-shadow(0 0 12px rgba(160, 255, 110, .9)); }
 
+  /* ---------- Donations ---------- */
+  .page { position: relative; }
+  .give-top { background: var(--moss); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+  .give-top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding-block: 8px; }
+  .give-top .chips { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .give-top button {
+    min-width: 6.6em; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    font-weight: 600; font-size: 13px; color: var(--mint); background: var(--abyss); border: 1.5px solid rgba(236, 255, 242, .3);
+  }
+  .give-top button:hover, .coins button:hover { border-color: var(--gold); color: var(--gold); }
+  .give-top a { color: var(--gold); font-weight: 600; }
+  [data-copy].copied { border-color: var(--pass) !important; color: var(--pass) !important; }
+
+  .give { border-top: 1px solid var(--line); }
+  .coins { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 12px; max-width: 860px; }
+  .coins li {
+    display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto; align-items: center; gap: 8px 16px;
+    padding: 14px 18px; border-radius: 14px; background: rgba(11, 36, 21, .72); border: 1.5px solid var(--line);
+  }
+  .coins b { font-weight: 700; color: var(--gold); }
+  .coins code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; color: var(--mint); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+  .coins button {
+    min-width: 6.2em; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    font-weight: 700; font-size: 14px; color: var(--mint); background: var(--abyss); border: 1.5px solid rgba(236, 255, 242, .3);
+  }
+  .give .fine { margin-top: 18px; font-size: 13px; color: var(--soft); }
+
   /* ---------- Small screens ---------- */
   @media (max-width: 980px) {
     .score-band .wrap, .score-band .wrap.no-clip { grid-template-columns: 1fr; }
@@ -404,6 +431,8 @@
     .tiers li { grid-template-columns: 3.2em 1fr; }
     .tiers .stamp { display: none; }
     .tagline { letter-spacing: .26em; font-size: 10px; }
+    .coins li { grid-template-columns: 1fr auto; }
+    .coins code { grid-column: 1 / -1; grid-row: 2; font-size: 13px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -414,7 +443,18 @@
 </style>
 </head>
 <body>
-
+<aside class="give-top" aria-label="Support the game">
+  <div class="wrap">
+    <span>Like the game? Support it with crypto:</span>
+    <span class="chips">
+      <button type="button" data-copy="9uVeave6A5WnVN3hKQKmKXeXyhC3NGwUuzU77hSEPbQf" data-coin="Solana">Solana</button>
+      <button type="button" data-copy="0x47eE141FB65de8dF48581c2D7Dee6bba7EB9C279" data-coin="Ethereum">Ethereum</button>
+      <button type="button" data-copy="bc1qfnm0y3yp2hdf8f7ec8ypu8x3uw0xksnp34xl82" data-coin="Bitcoin">Bitcoin</button>
+    </span>
+    <a href="#donate">See addresses</a>
+  </div>
+</aside>
+<div class="page">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="EyeTrial home">
@@ -576,7 +616,22 @@
       <p class="tagline">Trust your eyes. Then test them.</p>
     </div>
   </section>
+
+  <section class="band give" id="donate">
+    <div class="wrap">
+      <h2 class="shout">Keep the walls <span class="gold">coming</span></h2>
+      <p class="intro">Dodge the Walls is free and has no ads. If you enjoy it, you can support it with crypto. Copy an address and send from your own wallet.</p>
+      <ul class="coins">
+        <li><b>Solana</b><code>9uVeave6A5WnVN3hKQKmKXeXyhC3NGwUuzU77hSEPbQf</code><button type="button" data-copy="9uVeave6A5WnVN3hKQKmKXeXyhC3NGwUuzU77hSEPbQf" data-coin="Solana">Copy</button></li>
+        <li><b>Ethereum</b><code>0x47eE141FB65de8dF48581c2D7Dee6bba7EB9C279</code><button type="button" data-copy="0x47eE141FB65de8dF48581c2D7Dee6bba7EB9C279" data-coin="Ethereum">Copy</button></li>
+        <li><b>Bitcoin</b><code>bc1qfnm0y3yp2hdf8f7ec8ypu8x3uw0xksnp34xl82</code><button type="button" data-copy="bc1qfnm0y3yp2hdf8f7ec8ypu8x3uw0xksnp34xl82" data-coin="Bitcoin">Copy</button></li>
+      </ul>
+      <p class="fine">Send each coin only on its own network. Crypto payments cannot be reversed.</p>
+    </div>
+  </section>
 </main>
+</div>
+<p id="copyLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 
 <footer>
   <div class="wrap">
@@ -878,6 +933,37 @@
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   wake();
+})();
+</script>
+<script>
+/* Donation addresses: copy to the clipboard */
+(function () {
+  'use strict';
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {            // older browsers, or a page opened from a folder
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+      t.remove();
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    var label = b.textContent, timer;
+    b.addEventListener('click', function () {
+      var coin = b.getAttribute('data-coin'), live = document.getElementById('copyLive');
+      copy(b.getAttribute('data-copy')).then(function () {
+        b.textContent = 'Copied'; b.classList.add('copied');
+        live.textContent = coin + ' address copied.';
+      }, function () {
+        location.hash = 'donate';
+        live.textContent = 'Could not copy. Select the ' + coin + ' address and copy it by hand.';
+      });
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.textContent = label; b.classList.remove('copied'); }, 1600);
+    });
+  });
 })();
 </script>
 </body>
