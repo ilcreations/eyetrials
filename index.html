@@ -116,6 +116,10 @@
     transition: background .15s, color .15s;
   }
   .pill-btn:hover { background: var(--gold); color: var(--ink); }
+  .pill-btn.give { border-color: var(--emerald); color: var(--emerald); }
+  .pill-btn.give:hover { background: var(--emerald); color: var(--ink); }
+  .top-links { display: inline-flex; align-items: center; gap: 10px; }
+  .pill-btn { white-space: nowrap; }
 
   /* ---------- Hero ---------- */
   .hero {
@@ -375,6 +379,7 @@
   footer nav a { text-decoration: none; padding-block: 6px; }
   footer nav a:hover, footer nav button:hover { color: var(--mint); text-decoration: underline; }
   footer nav button { font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer; }
+  footer nav a.give { color: var(--gold); font-weight: 700; }
   footer nav button.contact { font-weight: 700; background: linear-gradient(90deg, #2be08a, #b8ff3c); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(120, 255, 90, .55)); }
   footer nav button.contact:hover { color: transparent; filter: drop-shadow(0 0 12px rgba(160, 255, 110, .9)); }
 
@@ -391,7 +396,7 @@
   .give-top a { color: var(--gold); font-weight: 600; }
   [data-copy].copied { border-color: var(--pass) !important; color: var(--pass) !important; }
 
-  .give { border-top: 1px solid var(--line); }
+  section.give { border-top: 1px solid var(--line); }
   .coins { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 12px; max-width: 860px; }
   .coins li {
     display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto; align-items: center; gap: 8px 16px;
@@ -414,7 +419,7 @@
   @media (max-width: 860px) {
     .hero { padding-block: 96px 56px; background:
       radial-gradient(90% 40% at 50% 74%, rgba(31, 209, 122, .34), transparent 70%), var(--abyss); }
-    .hero > .wrap { grid-template-columns: 1fr; }
+    .hero > .wrap { grid-template-columns: minmax(0, 1fr); }
     .stage { margin-top: 28px; }
     /* On small screens the phone is a live preview: one tap opens the game full screen */
     .phone.live .tap { display: block; }
@@ -432,7 +437,17 @@
     .tiers .stamp { display: none; }
     .tagline { letter-spacing: .26em; font-size: 10px; }
     .coins li { grid-template-columns: 1fr auto; }
+    .give-top { display: none; }
+    .brand { gap: 8px; } .brand .mark { width: 34px; }
+    .top-links { gap: 8px; }
     .coins code { grid-column: 1 / -1; grid-row: 2; font-size: 13px; }
+  }
+
+  @media (max-width: 360px) {
+    .brand .wm { font-size: 17px; } .brand .mark { width: 28px; }
+    .pill-btn { padding: 7px 10px; font-size: 12px; }
+    .top-links { gap: 6px; }
+    .hero h1 { font-size: 1.7rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -461,7 +476,10 @@
       <span class="mark" aria-hidden="true"></span>
       <span class="wm">Eye<b>Trial</b></span>
     </a>
-    <a class="pill-btn" href="game-web/" data-play data-track="play_now_click" data-where="header">Play now</a>
+    <span class="top-links">
+      <a class="pill-btn give" href="#donate">Donate</a>
+      <a class="pill-btn" href="game-web/" data-play data-track="play_now_click" data-where="header">Play now</a>
+    </span>
   </div>
 </header>
 
@@ -640,6 +658,7 @@
       <span class="wm">Eye<b>Trial</b></span>
     </a>
     <nav aria-label="Help and legal">
+      <a class="give" href="#donate">Donate</a>
       <a href="support/">Support</a>
       <a href="privacy/">Privacy</a>
       <a href="https://www.instagram.com/eyetrial.ig" rel="noopener">Instagram</a>
@@ -922,7 +941,7 @@
     return;                                               // the practice round never wakes
   }
   [].forEach.call(document.querySelectorAll('[data-play]'), function (a) { a.href = 'game-web/index.html'; });
-  [].forEach.call(document.querySelectorAll('footer nav a:not([href^="http"])'), function (a) { a.href = a.getAttribute('href') + 'index.html'; });
+  [].forEach.call(document.querySelectorAll('footer nav a:not([href^="http"]):not([href^="#"])'), function (a) { a.href = a.getAttribute('href') + 'index.html'; });
 
   /* --- lifecycle --- */
   fit();
