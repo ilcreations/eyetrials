@@ -307,10 +307,6 @@
   .duck .slab  { inset: 4% 4% 38% 4%; }  .duck .open  { inset: 64% 4% 4% 4%; }
   .left svg { transform: rotate(180deg); }
   .duck svg { transform: rotate(90deg); width: min(26%, 70px); }
-  .moves li:hover .left .me,  .moves li:focus-within .left .me  { translate: -235% -50%; }
-  .moves li:hover .right .me, .moves li:focus-within .right .me { translate: 135% -50%; }
-  .moves li:hover .duck .me,  .moves li:focus-within .duck .me  { translate: -50% 150%; }
-  .moves li:hover svg { opacity: .25; }
   .moves h3 { margin-top: 22px; font-size: clamp(1.25rem, 2.2vw, 1.7rem); color: var(--gold); }
   .moves p { margin-top: 10px; color: var(--soft); font-size: 1rem; }
 
@@ -455,6 +451,93 @@
     .corridor i { animation: none; }
     .hero .phone, .door .me, .go { transition: none; }
   }
+  /* ---------- Brand v2 "Glass Eye": panels, mono labels, one gradient phrase per title ---------- */
+  :root { --orange: #ff8a3c; --panel-line: rgba(236, 255, 242, .09); --gut: clamp(12px, 3vw, 32px);
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+  body { background: #040907; }
+  /* Titles as on the Shorts covers: bold caps, no outline. Gold is kept for the thing you track. */
+  .shout { font-weight: 700; letter-spacing: -.025em; line-height: 1.02; -webkit-text-stroke: 0; text-shadow: none; }
+  .shout .gold { background: var(--trial); -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: .06em; }
+  .hero h1 .big { margin-block: 0 .02em; width: max-content; max-width: none; font-size: clamp(2.4em, 9.2vw, 2.6em); }
+  .ov .num { -webkit-text-stroke: 0; }
+
+  .band { padding-block: clamp(6px, 1vw, 10px); }
+  .moves-band, .score-band, .get { background: none; }
+  .band.dotted::after { display: none; }
+  section.give { border-top: 0; }
+  .band > .wrap {
+    width: calc(100% - 2 * var(--gut));
+    padding: clamp(22px, 4.6vw, 64px);
+    border: 1px solid var(--panel-line);
+    border-radius: clamp(20px, 2.6vw, 30px);
+    background:
+      radial-gradient(80% 60% at 50% 0, rgba(31, 209, 122, .1), transparent 70%),
+      rgba(236, 255, 242, .016);
+  }
+  .band.dotted > .wrap {
+    background:
+      radial-gradient(80% 70% at 50% 40%, rgba(18, 81, 46, .55), transparent 72%),
+      radial-gradient(circle, rgba(43, 224, 138, .13) 1.4px, transparent 1.8px) 0 0 / 30px 30px,
+      rgba(236, 255, 242, .016);
+  }
+  .label { font: 500 12px/1.2 var(--mono); letter-spacing: .34em; text-transform: uppercase; color: #7d9c8b; margin-bottom: clamp(22px, 3.4vw, 40px); }
+  .score-band .label { grid-column: 1 / -1; margin-bottom: 0; }
+  .get .label { text-align: left; }
+  footer { margin-top: clamp(18px, 3vw, 34px); border-top-color: var(--panel-line); }
+
+  /* Primary lockup */
+  .lockup { display: inline-flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
+  .get .lockup .mark { width: clamp(76px, 11vw, 132px); }
+  .get .lockup .wm { font-size: clamp(46px, 8.4vw, 100px); }
+  .get .tagline { margin-top: clamp(14px, 2vw, 22px); }
+  .get h2 { margin-top: clamp(34px, 5vw, 56px); font-size: clamp(1.5rem, 3.2vw, 2.4rem); }
+  .tagline { font-family: var(--mono); }
+
+  .moves h3, .coins b { color: var(--mint); }
+  .under a, .give-top a, .ov a, footer nav a.give { color: var(--lime); }
+  .give-top button:hover, .coins button:hover { border-color: var(--lime); color: var(--lime); }
+  .store small { color: #9fd8b4; }
+  .store small::before { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+  a.store small { color: var(--ink); } a.store small::before { background: var(--ink); box-shadow: none; }
+  .c4 { --c: var(--orange); }
+  .tiers li { border-width: 1.5px; background: rgba(3, 8, 6, .6); }
+  .coins li { background: rgba(3, 8, 6, .5); border: 1px solid var(--panel-line); }
+  .give-top { background: #07100b; border-bottom-color: var(--panel-line); }
+  .lpill b { font-weight: inherit; color: var(--c); }
+  @media (max-width: 480px) { .label { font-size: 10.5px; letter-spacing: .28em; } }
+  /* Moves: the real game running in small phones. Nothing to hover. */
+  .moves li { text-align: center; }
+  .mini { --phone-w: min(100%, 240px); margin-inline: auto; border-radius: 34px; padding: 7px; }
+  .mini canvas { width: 100%; height: 100%; border-radius: 27px; background: #010805; }
+  .mini .cue { position: absolute; left: 0; right: 0; bottom: 15%; text-align: center; font-weight: 800; font-size: clamp(15px, 1.7vw, 21px); text-transform: uppercase; color: var(--gold);
+    text-shadow: 0 2px 0 #04130c, 0 0 10px #000; opacity: 0; transition: opacity .15s; }
+  .mini .cue.on { opacity: 1; }
+  .mini .rc { position: absolute; left: 50%; top: 9%; translate: -50% 0; display: inline-flex; align-items: center; gap: .4em; padding: .1em .7em .1em .5em; border-radius: 99px;
+    background: rgba(3, 26, 15, .88); box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold); font-weight: 800; font-size: clamp(13px, 1.4vw, 17px); }
+  .mini .rc::before { content: ""; width: .75em; height: .75em; border-radius: 50%; border: .2em solid var(--gold); }
+  .moves.live .door { display: none; }
+  .moves.live h3 { margin-top: 20px; }
+  /* Without the live game (page opened as a file), the drawings act the move out by themselves */
+  @keyframes go-l { 0%, 22%, 100% { translate: -50% -50%; } 42%, 80% { translate: -235% -50%; } }
+  @keyframes go-r { 0%, 22%, 100% { translate: -50% -50%; } 42%, 80% { translate: 135% -50%; } }
+  @keyframes go-b { 0%, 22%, 100% { translate: -50% -50%; } 42%, 80% { translate: -50% 150%; } }
+  .left .me { animation: go-l 2.8s cubic-bezier(.4, 0, .2, 1) infinite; } .right .me { animation: go-r 2.8s cubic-bezier(.4, 0, .2, 1) .4s infinite; } .duck .me { animation: go-b 2.8s cubic-bezier(.4, 0, .2, 1) .8s infinite; }
+  .tiers-note { margin-top: 18px; font-size: .95rem; color: var(--soft); max-width: 40em; }
+  .tiers-note strong { color: var(--mint); font-weight: 600; }
+  .score-band .clip { grid-row: span 3; }
+  .score-band .wrap:not(.no-clip) .tiers-note { grid-column: 2; margin-top: 0; }
+  .score-band .wrap.no-clip .tiers-note { grid-column: 1 / -1; }
+  @media (max-width: 980px) { .score-band .clip { grid-row: auto; } .score-band .wrap:not(.no-clip) .tiers-note { grid-column: auto; } }
+  @media (max-width: 860px) {
+    .moves.live { max-width: none; }
+    .moves.live li { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 18px; text-align: left; }
+    .moves.live .mini { grid-row: 1 / 3; --phone-w: 128px; border-radius: 22px; padding: 5px; }
+    .moves.live .mini canvas { border-radius: 17px; }
+    .moves.live h3 { align-self: end; margin-top: 0; } .moves.live p { align-self: start; }
+    .mini .cue { font-size: 12px; } .mini .rc { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .door .me { animation: none; } }
 </style>
 </head>
 <body>
@@ -539,21 +622,22 @@
   </section>
   <section class="band moves-band dotted">
     <div class="wrap">
+      <p class="label">How to play</p>
       <h2 class="shout">Your head is <span class="gold">the controller</span></h2>
-      <p class="intro">Allow your camera and the game follows your head. Red is the wall. Gold is the way through. The camera picture stays on your device and is never saved. No camera? Arrow keys or a finger work too.</p>
+      <p class="intro">Allow your camera and the game follows your head. Red is the wall. Gold is the way through, and the gold rings are your points. The camera picture stays on your device and is never saved. No camera? Arrow keys or a finger work too.</p>
 
       <ul class="moves">
-        <li tabindex="0">
+        <li>
           <div class="door left" aria-hidden="true"><div class="slab"></div><div class="open"><svg viewBox="0 0 100 100"><path d="M8 36h44V12l42 38-42 38V64H8z"/></svg></div><i class="me"></i></div>
           <h3>Lean left</h3>
           <p>The wall fills the right side. Shift your head left to slip past it.</p>
         </li>
-        <li tabindex="0">
+        <li>
           <div class="door right" aria-hidden="true"><div class="slab"></div><div class="open"><svg viewBox="0 0 100 100"><path d="M8 36h44V12l42 38-42 38V64H8z"/></svg></div><i class="me"></i></div>
           <h3>Lean right</h3>
           <p>Now it comes from the left. Lean the other way, and be quick about it.</p>
         </li>
-        <li tabindex="0">
+        <li>
           <div class="door duck" aria-hidden="true"><div class="slab"></div><div class="open"><svg viewBox="0 0 100 100"><path d="M8 36h44V12l42 38-42 38V64H8z"/></svg></div><i class="me"></i></div>
           <h3>Duck</h3>
           <p>The gap is at the bottom. Drop your head under the wall.</p>
@@ -564,6 +648,7 @@
 
   <section class="band">
     <div class="wrap">
+      <p class="label">Levels</p>
       <h2 class="shout">20 walls. <span class="gold">Each one meaner.</span></h2>
       <p class="intro">One run is 20 walls and takes about half a minute. It starts gentle and it does not stay that way.</p>
 
@@ -601,6 +686,7 @@
 
   <section class="band score-band dotted">
     <div class="wrap" id="scoreWrap">
+      <p class="label">Your score</p>
       <figure class="clip" id="clipFig">
         <div class="phone">
           <video id="clip" src="assets/dodge-the-walls.mp4" poster="assets/cover.jpg" controls playsinline preload="metadata"
@@ -617,12 +703,15 @@
         <li class="t2"><b>1–4</b><div><strong>Fast reflexes</strong><span>Clipped a few. You are close.</span></div><i class="stamp ok" aria-hidden="true">PASSED</i></li>
         <li class="t3"><b>5+</b><div><strong>Try again</strong><span>The walls won this round.</span></div><i class="stamp no" aria-hidden="true">FAILED</i></li>
       </ul>
+      <p class="tiers-note"><strong>Playing with ring points?</strong> Then you keep score in rings. There are 100 to grab, five in front of every gap, and each wall that hits you knocks 10 out. Switch ring points on or off on the game's menu.</p>
     </div>
   </section>
 
   <section class="band get dotted" id="get">
     <div class="wrap">
-      <span class="mark" role="img" aria-label="EyeTrial"></span>
+      <p class="label">Get the game</p>
+      <div class="lockup"><span class="mark" aria-hidden="true"></span><span class="wm">Eye<b>Trial</b></span></div>
+      <p class="tagline">Trust your eyes. Then test them.</p>
       <h2 class="shout">Play it now. <span class="gold">Apps coming soon.</span></h2>
       <p class="intro">The web version is live and free, with nothing to install. The iPhone and Android apps are nearly ready, and their download links will be right here on launch day.</p>
       <ul class="stores" aria-label="Where to play">
@@ -631,12 +720,12 @@
         <li><div class="store" data-track="android_click" data-where="bottom"><small>Coming soon</small><b>Android</b><span>on Google Play</span></div></li>
       </ul>
       <p class="install">On a phone? Open the game, then add it to your home screen. It opens like an app.</p>
-      <p class="tagline">Trust your eyes. Then test them.</p>
     </div>
   </section>
 
   <section class="band give" id="donate">
     <div class="wrap">
+      <p class="label">Support the game</p>
       <h2 class="shout">Keep the walls <span class="gold">coming</span></h2>
       <p class="intro">Dodge the Walls is free and has no ads. If you enjoy it, you can support it with crypto. Copy an address and send from your own wallet.</p>
       <ul class="coins">
@@ -688,7 +777,7 @@
   var phone = document.getElementById('phone');
   var startOv = document.getElementById('startOv'), endOv = document.getElementById('endOv');
   var W = 360, H = 640, TOTAL = 20, GAPW = 0.38;
-  var COL = ['#1fd17a', '#35b8ff', '#8b6cff', '#ffc531'];
+  var COL = ['#1fd17a', '#35b8ff', '#8b6cff', '#ff8a3c'];
   var DUR = [2.1, 1.5, 1.6, 1.05];                       // seconds a wall takes to reach you, per level
   var TITLE = [['Level 1', 'Warm up'], ['Level 2', 'Faster!'], ['Level 3', 'The gap moves!'], ['Final 5', 'Super fast!']];
   var HINT = { left: 'Lean left', right: 'Lean right', duck: 'Duck!' };
@@ -984,6 +1073,44 @@
     });
   });
 })();
+</script>
+<script type="module">
+// "How to play": three small phones, each running the real game on a loop with one move.
+import { Game, autopilot, TINT } from './game-web/js/rules.js';
+import { makeRenderer } from './game-web/js/renderer.js';
+const list = document.querySelector('.moves'), calm = matchMedia('(prefers-reduced-motion: reduce)'), CUE = { l: 'Lean left', r: 'Lean right', b: 'Duck!' };
+const course = gap => { const c = { mode: 'demo', sect: [[0, '', '', 'green']], walls: [] };
+  c.extend = n => { while (c.walls.length < n) c.walls.push({ gap, speed: 7, motion: 'still', space: 12, hint: false }); }; c.extend(10); return c; };
+const fresh = gap => { const g = new Game(course(gap), { rings: true }); g.phase = 'running'; return g; };
+const demos = [];
+[...list.children].forEach((li, i) => {
+  const gap = 'lrb'[i], phone = document.createElement('div');
+  phone.className = 'phone mini'; phone.setAttribute('aria-hidden', 'true');
+  phone.innerHTML = '<canvas></canvas><span class="rc">0</span><span class="cue">' + CUE[gap] + '</span>';
+  li.prepend(phone);
+  const draw = makeRenderer(phone.firstChild);
+  if (!draw) { phone.remove(); return; }
+  demos.push({ gap, draw, g: fresh(gap), rc: phone.children[1], cue: phone.children[2], shown: -1 });
+});
+if (demos.length === list.children.length) {
+  list.classList.add('live');
+  const neon = TINT.green[1];
+  const step = (d, dt, now) => {
+    if (d.g.next >= 20) d.g = fresh(d.gap);
+    d.g.advance(dt, autopilot(d.g, .85));
+    const t = d.g.to(d.g.next) / Math.max(d.g.speed, .1);
+    d.cue.classList.toggle('on', t < 1.25);
+    if (d.g.rings !== d.shown) d.rc.textContent = d.shown = d.g.rings;
+    d.draw(d.g, now, neon, calm.matches);
+  };
+  if (calm.matches) demos.forEach(d => { for (let k = 0; k < 46; k++) d.g.advance(.05, autopilot(d.g, .85)); step(d, 0, 0); });
+  else {
+    let seen = false, last = 0;
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; }, { rootMargin: '120px' }).observe(list);
+    const loop = ms => { const dt = Math.min((ms - last) / 1000, .05); last = ms; if (seen) demos.forEach(d => step(d, dt, ms / 1000)); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+} else demos.length = 0, list.querySelectorAll('.mini').forEach(e => e.remove());
 </script>
 </body>
 </html>

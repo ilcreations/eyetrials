@@ -54,7 +54,7 @@
     '.ck{position:fixed;z-index:50;left:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 32px));' +
     'padding:16px 18px;border-radius:16px;background:#0b2415;border:1.5px solid rgba(31,209,122,.45);box-shadow:0 18px 50px rgba(0,0,0,.7);' +
     'color:#ecfff2;font:400 14px/1.5 Sora,system-ui,sans-serif}' +
-    '.ck p{margin:0;color:#cfe6d8}.ck a{color:#ffc531}' +
+    '.ck p{margin:0;color:#cfe6d8}.ck a{color:#b8ff3c}' +
     '.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}' +
     '.ck button{font:700 14px/1.2 Sora,system-ui,sans-serif;min-height:44px;padding:10px 12px;border-radius:999px;cursor:pointer;' +
     'color:#ecfff2;background:#030806;border:1.5px solid #ecfff2}' +

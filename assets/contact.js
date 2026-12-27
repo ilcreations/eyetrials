@@ -11,7 +11,7 @@
     'font:400 15px/1.5 Sora,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.8)}' +
     '.ct::backdrop{background:rgba(3,8,6,.78)}' +
     '.ct form,.ct .done{padding:22px}' +
-    '.ct h2{margin:0 0 4px;font:800 22px/1.2 Sora,system-ui,sans-serif;color:#ffc531}' +
+    '.ct h2{margin:0 0 4px;font:700 22px/1.2 Sora,system-ui,sans-serif;color:#ecfff2}' +
     '.ct label{display:block;margin-top:14px;font-weight:600;font-size:14px}' +
     '.ct input,.ct textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1.5px solid rgba(236,255,242,.3);' +
     'background:#030806;color:#ecfff2;font:400 16px/1.4 Sora,system-ui,sans-serif}' +

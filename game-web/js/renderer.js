@@ -46,8 +46,20 @@ void main(){
   float gl=exp(-pow((pos.y-2.35)*1.5,2.)-pow(pos.x*1.5,2.));c+=vec3(1.,.75,.8)*gl*.30;
  }else if(m==6){c=vec3(.40,.0,.07); // block side
  }else if(m==7){c=vec3(1.,.77,.13)*(.92+.14*smoothstep(0.,3.,pos.y)); // gap frame
+ }else if(m==9){ // ring: polished gold. The flat disc is shaded as a round tube that mirrors the lamps above and the floor below.
+  vec2 p=uv*2.-1.;float r=length(p),t=(r-.5)/.5;if(t<0.||t>1.)discard;
+  float ct=2.*t-1.;vec3 n=normalize(vec3(p/r*ct,sqrt(max(1.-ct*ct,0.))+.02)),v=vec3(0.,0.,1.),rf=reflect(-v,n);
+  float sw=sin(u.y*2.2+pos.z*.9)*.28; // the glints slide as the ring turns
+  vec3 env=mix(vec3(.42,.13,0.),vec3(.98,.58,.03),smoothstep(-.9,.1,rf.y));env=mix(env,vec3(1.,.80,.26),smoothstep(.25,.7,rf.y));
+  env=mix(env,vec3(1.,.97,.82),smoothstep(.86,.98,rf.y)*.8);env+=vec3(.0,.22,.09)*smoothstep(-.4,-.95,rf.y)*.5;
+  c=env*(.58+.42*n.z);
+  vec3 h1=normalize(normalize(vec3(-.45+sw,.72,.55))+v),h2=normalize(normalize(vec3(.55-sw,-.45,.6))+v);
+  c+=vec3(1.,1.,.94)*(pow(max(dot(n,h1),0.),110.)*1.8+pow(max(dot(n,h1),0.),16.)*.14);
+  c+=vec3(1.,.85,.5)*pow(max(dot(n,h2),0.),50.)*.5;
+  c+=vec3(1.,.42,0.)*pow(1.-n.z,3.)*.22;c*=.72+.28*smoothstep(0.,.07,min(t,1.-t));
+ }else if(m==10){float r=length(uv*2.-1.);o=vec4(vec3(1.,.55,.08)*exp(-r*r*3.6)*(1.-smoothstep(.8,1.,r))*col.a*fog(),0.);return; // soft glow around a ring
  }else{c=col.rgb;float e=smoothstep(0.,.5,uv.x)*(1.-smoothstep(.5,1.,uv.x));o=vec4(c*e*col.a*fog(),0.);return;}
- float f=fog();if(m>=5)f=mix(f,1.,.12);
+ float f=fog();if(m>=5)f=mix(f,1.,m==9?.4:.12);
  c=mix(vec3(.002,.018,.011),c,f);o=vec4(c,1.);
 }`;
 const mul=(a,b)=>{const o=Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[i*4+j]+=b[i*4+k]*a[k*4+j];return o};

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dodge the Walls</title>
-<meta name="claude:search" content="Dodge the Walls, a playable first-person reflex game with music and sound. You race down a neon green corridor and lean left, lean right or duck through the yellow gap in each red wall. Steer with your real head through the webcam, with arrow keys, or by dragging. Modes: 20 walls, a daily course and endless.">
+<meta name="claude:search" content="Dodge the Walls, a playable first-person reflex game with music and sound. You race down a neon green corridor and lean left, lean right or duck through the yellow gap in each red wall. With ring points on, you grab gold rings on the way and a wall that hits you knocks 10 out. Steer with your real head through the webcam, with arrow keys, or by dragging. Modes: 20 walls, a daily course and endless.">
 <meta name="description" content="Lean left, lean right and duck through the gaps with your real head. A free reflex game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#010805">
@@ -31,6 +31,7 @@
     <h1><span class="kick">DODGE</span><br><span class="big grad" style="font-size:14cqw;display:inline-block">THE WALLS</span></h1>
     <p class="text by">by Eye<b>Trial</b></p>
     <div class="grow"></div>
+    <button class="switch" id="ringsSw" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg><span>Ring points<small id="ringsSay"></small></span><i aria-hidden="true"></i></button>
     <button class="main" id="go-classic">Play 20 walls<small id="dClassic"></small></button>
     <button id="go-daily">Daily 20<small id="dDaily"></small></button>
     <button id="go-endless">Endless<small id="dEndless"></small></button>
@@ -50,7 +51,9 @@
   </section>
 
   <section id="play" hidden>
-    <div id="title"><p class="kick" id="kick"></p><p class="big" id="head"></p></div>
+    <div id="title"><p class="kick" id="kick"></p><p class="big" id="head"></p>
+      <p id="ringsHud" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg><b id="ringsN">0</b></p></div>
+    <p id="ringsLost" aria-hidden="true"></p>
     <div id="count" aria-live="assertive"></div><p id="ready"></p>
     <svg id="arrow" viewBox="-52 -42 104 84" aria-hidden="true"><path d="M-46-18H4V-38L46 0 4 38V18H-46Z" stroke-linejoin="round"/></svg>
     <p id="cue"></p>
@@ -88,7 +91,7 @@
   <fieldset><legend>Head movement</legend><div class="pick">
     <button type="button" data-set="move" data-val="small" aria-pressed="false">Small</button><button type="button" data-set="move" data-val="normal" aria-pressed="false">Normal</button><button type="button" data-set="move" data-val="big" aria-pressed="false">Big</button></div></fieldset>
   <fieldset>
-    <label class="row">Music<input type="checkbox" name="music"></label><label class="row">Sound effects<input type="checkbox" name="effects"></label><label class="row">Vibration<input type="checkbox" name="haptics"></label></fieldset>
+    <label class="row">Ring points<input type="checkbox" name="rings"></label><label class="row">Music<input type="checkbox" name="music"></label><label class="row">Sound effects<input type="checkbox" name="effects"></label><label class="row">Vibration<input type="checkbox" name="haptics"></label></fieldset>
   <details><summary>Privacy</summary>
     <p>With head control on, the game finds where your face is in the camera picture and how large it appears. It uses that only to steer.</p>
     <p>It does not recognize who you are, and it does not record, save or send pictures or face data. There are no accounts, ads or analytics. Scores and settings stay on this device.</p></details>

@@ -19,6 +19,15 @@ export function unlock(){
  loud();held=false;if(ctx.state!=='running')ctx.resume();return loading}
 export function play(name,pan=0){const b=buffers[name];if(!settings.effects||!b||ctx.state!=='running')return;
  const s=ctx.createBufferSource();s.buffer=b;if(pan&&ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan;s.connect(p).connect(ctx.destination)}else s.connect(ctx.destination);s.start()}
+// Ring sounds are made here, not loaded. tone(frequency, start, length, loudness)
+function tone(f,at,len,vol,type='triangle'){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+at;o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+len+.02)}
+const ready=()=>settings.effects&&ctx&&ctx.state==='running';
+let run=0,ranAt=0;
+// Picking up a ring: two quick notes, a little higher each time rings come in a row.
+export function ring(){if(!ready())return;const now=ctx.currentTime;run=now-ranAt<.45?Math.min(run+1,6):0;ranAt=now;const f=1320*Math.pow(1.0595,run*2);tone(f,0,.09,.11);tone(f*1.5,.055,.2,.1)}
+// Losing rings: a handful of notes tumbling down.
+export function spill(n){if(!ready())return;for(let i=0;i<Math.min(n,8);i++)tone(1700-i*130+Math.random()*80,i*.045,.16,.07,'square')}
 function stopTrack(){track?.stop();track=null}
 function startTrack(){if(track||!wanted||!settings.music||!buffers.music)return;track=ctx.createBufferSource();track.buffer=buffers.music;track.loop=true;track.playbackRate.value=rate;track.connect(musicGain);track.start()}
 export async function startMusic(){wanted=true;rate=1;stopTrack();await loading;startTrack()}

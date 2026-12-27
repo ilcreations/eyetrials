@@ -34,6 +34,22 @@ button.round svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-wid
 button.round[aria-pressed=true]{background:var(--yellow);color:#062014}button.round[data-set]{box-shadow:inset 0 0 0 2px #2c8f62}button.round[aria-pressed=true]{box-shadow:none}
 a.give{flex:none;display:flex;align-items:center;gap:6px;height:46px;padding:0 16px 0 13px;border-radius:23px;background:#0b3a26d9;box-shadow:inset 0 0 0 2px var(--yellow);color:var(--yellow);font-weight:800;font-size:15px;text-decoration:none;touch-action:manipulation}
 a.give svg{width:18px;height:18px;fill:currentColor}a.give:active{transform:scale(.98)}a.give:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:300px){.bar{gap:6px}.bar .round,a.give{width:38px;height:38px}a.give{padding:0;justify-content:center;font-size:0;gap:0}.bar .round svg{width:19px;height:19px}}
+button.switch{display:flex;align-items:center;gap:10px;text-align:left;min-height:max(46px,6.4cqh);padding:.45em .9em;font-size:max(15px,4.1cqw);background:#0b3a26d9;box-shadow:inset 0 0 0 2px #2c8f62}
+button.switch svg,#ringsHud svg{flex:none;width:1.5em;height:1.5em;fill:none;stroke:var(--yellow);stroke-width:4.2}
+button.switch span{flex:1}button.switch small{margin-top:.1em}
+button.switch i{flex:none;position:relative;width:46px;height:26px;border-radius:13px;background:#ffffff2e;transition:background .15s}
+button.switch i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .15s}
+button.switch[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--yellow)}button.switch[aria-checked=true] i{background:var(--yellow)}button.switch[aria-checked=true] i::after{transform:translateX(20px);background:#062014}
+button.switch[aria-checked=false] svg{stroke:#ffffff59}
+#ringsHud{display:inline-flex;align-items:center;gap:.35em;margin-top:1.2cqh;padding:.12em .7em .12em .5em;border-radius:99px;background:#031a0fe0;box-shadow:inset 0 0 0 max(2px,.6cqw) var(--yellow);font-weight:800;font-size:max(20px,6.4cqw);line-height:1.25;color:var(--yellow)}
+#ringsHud b{min-width:1.3em}#ringsHud.pop{animation:pop .22s}#ringsHud.bad{background:#780018eb;box-shadow:inset 0 0 0 max(2px,.6cqw) var(--red);color:#ffd5dc;animation:shake .4s}
+#ringsLost{position:absolute;left:0;right:0;top:38cqh;font-weight:800;font-size:13cqw;color:var(--red);text-shadow:0 3px 0 #190006,0 0 18px #ff3557b0;opacity:0;rotate:-3deg}
+#ringsLost.go{animation:lost 1.25s both}
+@keyframes pop{40%{transform:scale(1.12)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes lost{0%{opacity:0;transform:scale(.3)}16%{opacity:1;transform:scale(1.08)}24%{transform:scale(1)}80%{opacity:1;transform:translateY(-4cqh)}100%{opacity:0;transform:translateY(-5cqh)}}
+@media(prefers-reduced-motion:reduce){#ringsHud.pop,#ringsHud.bad{animation:none}#ringsLost.go{animation-timing-function:step-end}}
 .how{align-self:flex-end;margin-top:calc(var(--gap)*-.5);font-size:12px;opacity:.85;min-height:1.4em}
 #play{pointer-events:none}#play button{pointer-events:auto;position:absolute;right:16px;top:max(2.5cqh,env(safe-area-inset-top))}
 #title{padding-top:max(52px,8cqh)}
@@ -53,7 +69,7 @@ a.give svg{width:18px;height:18px;fill:currentColor}a.give:active{transform:scal
 [data-screen=play] #bubble{width:64px;height:64px;left:16px;top:max(2.5cqh,env(safe-area-inset-top))}
 #tries{display:flex;gap:2.5cqw;width:100%}#tries span{flex:1;padding:1.6cqh 0;border-radius:4cqw;background:#0b3a26e6;font-weight:800;font-size:max(13px,3.7cqw)}#tries .on{background:var(--yellow);color:#062014}
 #oScore{font-weight:800;font-size:24cqw;line-height:1;color:var(--yellow);text-shadow:0 4px 0 #3b2a00}
-#oHead{color:var(--red)}#over.endless #oHead{color:var(--lime)}#over.endless .kick{order:1}#over.endless #oScore{order:2}#over.endless #oHead{order:3}#over.endless #isBest{order:4}#over.endless .grow~.grow,#over.endless button{order:5}
+#oHead{color:var(--red)}#over.endless #oHead{color:var(--lime)}#over.kept #oHead{color:var(--yellow)}#over.kept #ranks{order:4}#over.kept #isBest{order:4}#over.endless .kick{order:1}#over.endless #oScore{order:2}#over.endless #oHead{order:3}#over.endless #isBest{order:4}#over.endless .grow~.grow,#over.endless button{order:5}
 #ranks{width:90%;display:grid;gap:1.1cqh}
 #ranks p{display:flex;gap:4cqw;padding:1cqh 4cqw;border:2px solid var(--c);border-radius:3cqw;font-weight:800;font-size:4cqw;opacity:.4;text-align:left}
 #ranks b{width:14cqw;color:var(--c)}#ranks .on{opacity:1;background:#ffffff14}
