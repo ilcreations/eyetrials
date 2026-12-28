@@ -3,7 +3,7 @@
    Nothing typed here is stored or sent anywhere by the page itself. */
 (function () {
   'use strict';
-  var TO = 'yagosha233@gmail.com';
+  var TO = 'eyetrials@atomicmail.io';
   var box = null;
 
   var CSS =
