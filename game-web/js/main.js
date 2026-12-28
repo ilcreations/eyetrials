@@ -24,7 +24,9 @@ function lines(){const r=settings.rings,line=h=>h===0?'untouchable':`hit by ${h}
  $('dClassic').textContent=r?(best.classicRings===null?'Grab all 100 rings':'Best: '+kept(best.classicRings)):best.classic===null?'The course from the video':'Best: '+line(best.classic);
  $('dDaily').textContent=r?(best.dailyRings===null?'A new course every day':'Today: '+kept(best.dailyRings)):best.daily===null?'A new course every day':'Today: '+line(best.daily);
  $('dEndless').textContent=best.endless===null?'Three lives, and it keeps speeding up':`Best: ${best.endless} walls`}
-function home(){head.stop();sound.stopMusic();stayAwake(false);paused=false;useHead=false;game=new Game(endless());$('flash').style.opacity=0;lines();show('home')}
+// Inside the website's phone the page already shows the title, so the menu leaves it out.
+if(self!==top)document.documentElement.classList.add('framed');
+function home(){head.stop();sound.stopMusic();stayAwake(false);paused=false;useHead=false;game=new Game(endless());game.phase='running';game.dist=10;$('flash').style.opacity=0;lines();show('home')}
 function choose(m){mode=m;sound.unlock();sound.play('tap');if(settings.control==='head'){useHead=true;show('setup');head.start(FACTOR[settings.move])}else begin(false)}
 function begin(withHead){useHead=withHead;if(withHead)head.recalibrate();else head.stop();paused=false;resumeAt=0;input.reset();game=new Game(courses[mode](),{rings:settings.rings});if(game.ringsOn&&mode==='classic')game.c.sect[0]=[0,'GRAB RINGS WITH YOUR','REAL HEAD','green'];
  $('ringsHud').hidden=!game.ringsOn;$('ringsHud').className=$('ringsLost').className='';

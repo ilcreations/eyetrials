@@ -116,6 +116,7 @@
     transition: background .15s, color .15s;
   }
   .pill-btn:hover { background: var(--gold); color: var(--ink); }
+  .pill-btn.solid { background: var(--gold); color: var(--ink); }
   .pill-btn.give { border-color: var(--emerald); color: var(--emerald); }
   .pill-btn.give:hover { background: var(--emerald); color: var(--ink); }
   .top-links { display: inline-flex; align-items: center; gap: 10px; }
@@ -529,15 +530,58 @@
   .score-band .wrap:not(.no-clip) .tiers-note { grid-column: 2; margin-top: 0; }
   .score-band .wrap.no-clip .tiers-note { grid-column: 1 / -1; }
   @media (max-width: 980px) { .score-band .clip { grid-row: auto; } .score-band .wrap:not(.no-clip) .tiers-note { grid-column: auto; } }
+  /* Two ways to play, side by side: a finger on the left, your head on the right */
+  .moves.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .moves.duo .door { max-width: 280px; margin-inline: auto; }
+  .moves.duo p { max-width: 24em; margin-inline: auto; }
+  .duo .mini { --phone-w: min(100%, 280px); --x: 0; --y: 0; overflow: visible; }
+  .mini .cue { bottom: auto; top: 19%; }
+  .mini .tip { position: absolute; left: 50%; top: 66%; width: 17%; aspect-ratio: 1; border-radius: 50%; z-index: 2;
+    translate: calc(-50% + var(--x) * 150%) calc(var(--y) * 120%);
+    background: radial-gradient(circle at 40% 35%, rgba(236, 255, 242, .95), rgba(236, 255, 242, .45) 60%, rgba(236, 255, 242, .2));
+    box-shadow: 0 0 0 3px rgba(236, 255, 242, .85), 0 0 0 11px rgba(236, 255, 242, .16), 0 6px 18px rgba(0, 0, 0, .55); }
+  .mini .tip::after { content: ""; position: absolute; left: 22%; top: 62%; width: 82%; height: 330%; border-radius: 99px; rotate: -24deg; transform-origin: 50% 0;
+    background: rgba(214, 240, 224, .3); box-shadow: inset 0 0 0 2px rgba(236, 255, 242, .6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .mini .cam { position: absolute; left: 50%; bottom: 5%; width: 46%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; overflow: hidden; z-index: 2;
+    background: radial-gradient(circle at 50% 35%, #12462b, #04130c 75%); box-shadow: 0 0 0 3px var(--emerald), 0 0 22px rgba(31, 209, 122, .45), 0 8px 22px rgba(0, 0, 0, .6); }
+  .cam svg { display: block; width: 100%; height: 100%; translate: calc(var(--x) * 24%) calc(var(--y) * 30%); rotate: calc(var(--x) * 13deg); transform-origin: 50% 80%; }
+  .cam .skin { fill: #0b2415; stroke: var(--mint); stroke-width: 3.5; stroke-linejoin: round; }
+  .cam .ft { fill: none; stroke: var(--mint); stroke-width: 3.5; stroke-linecap: round; }
+  .cam .eye { fill: var(--mint); }
   @media (max-width: 860px) {
-    .moves.live { max-width: none; }
-    .moves.live li { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 18px; text-align: left; }
-    .moves.live .mini { grid-row: 1 / 3; --phone-w: 128px; border-radius: 22px; padding: 5px; }
-    .moves.live .mini canvas { border-radius: 17px; }
-    .moves.live h3 { align-self: end; margin-top: 0; } .moves.live p { align-self: start; }
+    .duo .mini { border-radius: 24px; padding: 5px; }
+    .duo .mini canvas { border-radius: 19px; }
     .mini .cue { font-size: 12px; } .mini .rc { font-size: 11px; }
+    .moves.duo h3 { font-size: 1.1rem; } .moves.duo p { font-size: .92rem; }
   }
   @media (prefers-reduced-motion: reduce) { .door .me { animation: none; } }
+  /* Hero: short headline, big phone, and the two ways to steer shown beside it. They move with the game in the phone. */
+  .hero h1 { font-size: clamp(1.5rem, 3vw, 2.6rem); }
+  @media (min-width: 861px) { .hero > .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+  .hero .stores { margin-top: 30px; }
+  .stage { --phone-w: min(400px, 80vw, max(270px, (100svh - 170px) * .5625)); }
+  .ways { --x: 0; --y: 0; display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
+  .ways[hidden] { display: none; }
+  .way { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border: 0; border-radius: 99px; cursor: pointer; font: 600 13px/1.2 Sora, system-ui, sans-serif; color: var(--soft);
+    background: rgba(3, 8, 6, .72); box-shadow: inset 0 0 0 1px var(--panel-line); transition: box-shadow .15s, color .15s; }
+  .way:hover { color: var(--mint); } .way:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .way[aria-pressed="true"] { color: var(--mint); box-shadow: inset 0 0 0 2px var(--emerald), 0 0 26px rgba(31, 209, 122, .28); }
+  .way .cam, .way .pad { position: relative; flex: none; width: 52px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #12462b, #04130c 75%); box-shadow: 0 0 0 2px var(--emerald); }
+  .way .tip { position: absolute; left: 50%; top: 34%; width: 30%; aspect-ratio: 1; border-radius: 50%; translate: calc(-50% + var(--x) * 78%) calc(var(--y) * 72%);
+    background: radial-gradient(circle at 40% 35%, rgba(236, 255, 242, .95), rgba(236, 255, 242, .5)); box-shadow: 0 0 0 2px rgba(236, 255, 242, .85), 0 0 0 7px rgba(236, 255, 242, .16); }
+  .way .tip::after { content: ""; position: absolute; left: 24%; top: 64%; width: 78%; height: 300%; border-radius: 99px; rotate: -24deg; transform-origin: 50% 0;
+    background: rgba(214, 240, 224, .3); box-shadow: inset 0 0 0 1.5px rgba(236, 255, 242, .6); }
+  @media (min-width: 1180px) {
+    .ways { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; z-index: 2; }
+    .way { position: absolute; pointer-events: auto; flex-direction: column; gap: 12px; width: 140px; padding: 14px 10px 14px; border-radius: 24px; font-size: 14px; text-align: center; }
+    .way .cam, .way .pad { width: 104px; }
+    .way.finger { right: calc(50% + var(--phone-w) / 2 + 18px); bottom: 20%; }
+    .way.head { left: calc(50% + var(--phone-w) / 2 + 18px); top: 16%; }
+  }
+  @media (max-width: 860px) { .hero h1 { font-size: 1.35rem; } .stage { margin-top: 22px; } }
+  @media (max-width: 380px) { .way { padding-right: 11px; gap: 7px; font-size: 12px; } .way .cam, .way .pad { width: 44px; } }
 </style>
 </head>
 <body>
@@ -559,10 +603,6 @@
       <span class="mark" aria-hidden="true"></span>
       <span class="wm">Eye<b>Trial</b></span>
     </a>
-    <span class="top-links">
-      <a class="pill-btn give" href="#donate">Donate</a>
-      <a class="pill-btn" href="game-web/" data-play data-track="play_now_click" data-where="header">Play now</a>
-    </span>
   </div>
 </header>
 
@@ -575,7 +615,6 @@
           <span class="big gold">Dodge</span>
           <span>all 20 walls?</span>
         </h1>
-        <p class="lede">Dodge the Walls is a reflex game you play with <strong>your real head</strong>. Walls fly down the corridor at you. Lean or duck through the gap before they hit. It is free, and you can play it in your browser right now.</p>
 
         <!-- When an app is live: turn its <div class="store"> into <a class="store" href="store page">, like the Web one. -->
         <ul class="stores" aria-label="Where to play">
@@ -593,6 +632,11 @@
           <i style="--s:2.5;--d:4.2;--o:.36"></i>
           <i style="--s:3.4;--d:6;--o:.22"></i>
           <i style="--s:4.8;--d:8.5;--o:.12"></i>
+        </div>
+
+        <div class="ways" id="ways" hidden>
+          <button class="way finger" type="button" data-way="touch" aria-pressed="false"><span class="pad" aria-hidden="true"><i class="tip"></i></span><span>Drag a finger</span></button>
+          <button class="way head" type="button" data-way="head" aria-pressed="false"><span class="cam" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="skin" d="M12 108c0-24 16-34 38-34s38 10 38 34z"/><ellipse class="skin" cx="50" cy="45" rx="21" ry="25"/><circle class="eye" cx="42" cy="42" r="3"/><circle class="eye" cx="58" cy="42" r="3"/><path class="ft" d="M42 55q8 6 16 0"/></svg></span><span>Move your head</span></button>
         </div>
 
         <div class="phone" id="phone">
@@ -626,21 +670,16 @@
       <h2 class="shout">Your head is <span class="gold">the controller</span></h2>
       <p class="intro">Allow your camera and the game follows your head. Red is the wall. Gold is the way through, and the gold rings are your points. The camera picture stays on your device and is never saved. No camera? Arrow keys or a finger work too.</p>
 
-      <ul class="moves">
-        <li>
+      <ul class="moves duo">
+        <li data-how="finger">
           <div class="door left" aria-hidden="true"><div class="slab"></div><div class="open"><svg viewBox="0 0 100 100"><path d="M8 36h44V12l42 38-42 38V64H8z"/></svg></div><i class="me"></i></div>
-          <h3>Lean left</h3>
-          <p>The wall fills the right side. Shift your head left to slip past it.</p>
+          <h3>Drag a finger</h3>
+          <p>Touch the screen and slide left or right to slip past the wall. Slide down to duck under it.</p>
         </li>
-        <li>
-          <div class="door right" aria-hidden="true"><div class="slab"></div><div class="open"><svg viewBox="0 0 100 100"><path d="M8 36h44V12l42 38-42 38V64H8z"/></svg></div><i class="me"></i></div>
-          <h3>Lean right</h3>
-          <p>Now it comes from the left. Lean the other way, and be quick about it.</p>
-        </li>
-        <li>
+        <li data-how="head">
           <div class="door duck" aria-hidden="true"><div class="slab"></div><div class="open"><svg viewBox="0 0 100 100"><path d="M8 36h44V12l42 38-42 38V64H8z"/></svg></div><i class="me"></i></div>
-          <h3>Duck</h3>
-          <p>The gap is at the bottom. Drop your head under the wall.</p>
+          <h3>Move your head</h3>
+          <p>Allow your camera, then lean left or right and drop your head to duck. The game follows you.</p>
         </li>
       </ul>
     </div>
@@ -1021,12 +1060,31 @@
   var served = /^https?:$/.test(location.protocol);
   if (served) {
     var fr = document.createElement('iframe');
-    fr.src = 'game-web/';
+    fr.src = 'game-web/?v=6';
     fr.title = 'Dodge the Walls, the real game';
     fr.allow = 'camera; fullscreen; web-share; clipboard-write; screen-wake-lock';
     phone.insertBefore(fr, phone.firstChild);
     phone.classList.add('live');
     document.getElementById('under').hidden = false;
+    // The two "ways to steer" beside the phone copy the moves of the game inside it, and pick that way of playing when pressed.
+    var ways = document.getElementById('ways'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, n = 0;
+    var inside = function () { try { return fr.contentWindow.dodge ? fr.contentWindow : null; } catch (e) { return null; } };
+    ways.hidden = false;
+    ways.addEventListener('click', function (e) {
+      var b = e.target.closest('.way'), w = inside(), t = b && w && w.document.querySelector('[data-set="control"][data-val="' + b.dataset.way + '"]');
+      if (t) { t.click(); n = 0; }
+    });
+    (function follow() {
+      var w = inside();
+      if (w && w.dodge.game) {
+        if (!still) { ways.style.setProperty('--x', w.dodge.game.lean.toFixed(3)); ways.style.setProperty('--y', w.dodge.game.duck.toFixed(3)); }
+        if (n++ % 20 === 0) [].forEach.call(ways.children, function (b) {
+          var t = w.document.querySelector('[data-set="control"][data-val="' + b.dataset.way + '"]');
+          if (t) b.setAttribute('aria-pressed', t.getAttribute('aria-pressed'));
+        });
+      }
+      requestAnimationFrame(follow);
+    })();
     return;                                               // the practice round never wakes
   }
   [].forEach.call(document.querySelectorAll('[data-play]'), function (a) { a.href = 'game-web/index.html'; });
@@ -1075,32 +1133,36 @@
 })();
 </script>
 <script type="module">
-// "How to play": three small phones, each running the real game on a loop with one move.
+// "How to play": two phones running the real game on a loop. A finger steers the left one, a face steers the right one.
 import { Game, autopilot, TINT } from './game-web/js/rules.js';
 import { makeRenderer } from './game-web/js/renderer.js';
-const list = document.querySelector('.moves'), calm = matchMedia('(prefers-reduced-motion: reduce)'), CUE = { l: 'Lean left', r: 'Lean right', b: 'Duck!' };
-const course = gap => { const c = { mode: 'demo', sect: [[0, '', '', 'green']], walls: [] };
-  c.extend = n => { while (c.walls.length < n) c.walls.push({ gap, speed: 7, motion: 'still', space: 12, hint: false }); }; c.extend(10); return c; };
-const fresh = gap => { const g = new Game(course(gap), { rings: true }); g.phase = 'running'; return g; };
+const list = document.querySelector('.moves'), calm = matchMedia('(prefers-reduced-motion: reduce)'), CUE = { l: 'Left', r: 'Right', b: 'Duck!' };
+const EXTRA = { finger: '<i class="tip"></i>',
+  head: '<span class="cam"><svg viewBox="0 0 100 100"><path class="skin" d="M12 108c0-24 16-34 38-34s38 10 38 34z"/><ellipse class="skin" cx="50" cy="45" rx="21" ry="25"/><circle class="eye" cx="42" cy="42" r="3"/><circle class="eye" cx="58" cy="42" r="3"/><path class="ft" d="M42 55q8 6 16 0"/></svg></span>' };
+const course = order => { const c = { mode: 'demo', sect: [[0, '', '', 'green']], walls: [] };
+  c.extend = n => { while (c.walls.length < n) c.walls.push({ gap: order[c.walls.length % order.length], speed: 7, motion: 'still', space: 12, hint: false }); }; c.extend(10); return c; };
+const fresh = order => { const g = new Game(course(order), { rings: true }); g.phase = 'running'; return g; };
 const demos = [];
 [...list.children].forEach((li, i) => {
-  const gap = 'lrb'[i], phone = document.createElement('div');
+  const order = ['lrbrlb', 'rblbrl'][i], phone = document.createElement('div');
   phone.className = 'phone mini'; phone.setAttribute('aria-hidden', 'true');
-  phone.innerHTML = '<canvas></canvas><span class="rc">0</span><span class="cue">' + CUE[gap] + '</span>';
+  phone.innerHTML = '<canvas></canvas><span class="rc">0</span><span class="cue"></span>' + EXTRA[li.dataset.how];
   li.prepend(phone);
   const draw = makeRenderer(phone.firstChild);
   if (!draw) { phone.remove(); return; }
-  demos.push({ gap, draw, g: fresh(gap), rc: phone.children[1], cue: phone.children[2], shown: -1 });
+  demos.push({ order, draw, phone, g: fresh(order), rc: phone.children[1], cue: phone.children[2], shown: -1, said: '' });
 });
 if (demos.length === list.children.length) {
   list.classList.add('live');
   const neon = TINT.green[1];
   const step = (d, dt, now) => {
-    if (d.g.next >= 20) d.g = fresh(d.gap);
+    if (d.g.next >= 24) d.g = fresh(d.order);
     d.g.advance(dt, autopilot(d.g, .85));
-    const t = d.g.to(d.g.next) / Math.max(d.g.speed, .1);
+    const w = d.g.c.walls[d.g.next], t = d.g.to(d.g.next) / Math.max(d.g.speed, .1);
+    if (w && CUE[w.gap] !== d.said) d.cue.textContent = d.said = CUE[w.gap];
     d.cue.classList.toggle('on', t < 1.25);
     if (d.g.rings !== d.shown) d.rc.textContent = d.shown = d.g.rings;
+    d.phone.style.setProperty('--x', d.g.lean.toFixed(3)); d.phone.style.setProperty('--y', d.g.duck.toFixed(3));
     d.draw(d.g, now, neon, calm.matches);
   };
   if (calm.matches) demos.forEach(d => { for (let k = 0; k < 46; k++) d.g.advance(.05, autopilot(d.g, .85)); step(d, 0, 0); });
