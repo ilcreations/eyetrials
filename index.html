@@ -556,6 +556,21 @@
     .moves.duo h3 { font-size: 1.1rem; } .moves.duo p { font-size: .92rem; }
   }
   @media (prefers-reduced-motion: reduce) { .door .me { animation: none; } }
+  /* Pick a level: three phones, each looping a short silent clip of that level */
+  .worlds { list-style: none; padding: 0; margin: clamp(36px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); text-align: center; }
+  .world .mini { --phone-w: min(100%, 250px); }
+  .world video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 27px; background: #010805; }
+  .wtag { display: inline-block; margin-top: 20px; font: 500 11px/1 var(--mono); letter-spacing: .28em; text-transform: uppercase; color: var(--emerald); }
+  .world h3 { margin-top: 8px; font-size: clamp(1.25rem, 2.2vw, 1.7rem); color: var(--mint); }
+  .world p { margin: 10px auto 0; max-width: 22em; color: var(--soft); font-size: 1rem; }
+  .wgo, .wsoon { display: inline-block; margin-top: 16px; padding: 9px 20px; border-radius: 99px; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .wgo { background: var(--gold); color: var(--ink); } .wgo:hover { transform: translateY(-1px); } .wgo:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .wsoon { color: #9fd8b4; box-shadow: inset 0 0 0 1px var(--panel-line); font-weight: 600; }
+  @media (max-width: 860px) {
+    .worlds { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(64vw, 250px); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut, 20px) * -1); padding: 4px var(--gut, 20px) 14px; }
+    .world { scroll-snap-align: center; }
+    .world .mini { border-radius: 26px; padding: 5px; } .world video { border-radius: 21px; }
+  }
   /* Hero: short headline, big phone, and the two ways to steer shown beside it. They move with the game in the phone. */
   .hero h1 { font-size: clamp(1.5rem, 3vw, 2.6rem); }
   @media (min-width: 861px) { .hero > .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
@@ -664,6 +679,38 @@
       </div>
     </div>
   </section>
+  <section class="band dotted" id="worlds">
+    <div class="wrap">
+      <p class="label">Pick a level</p>
+      <h2 class="shout">Walls, crushers <span class="gold">and a tunnel.</span></h2>
+      <p class="intro">Dodge the Walls is growing. Level 1 is ready to play now. Level 2 and the tunnel are being built into the game, and you will pick between them from its menu.</p>
+
+      <ul class="worlds">
+        <li class="world ">
+          <div class="phone mini"><video muted loop playsinline preload="none" poster="assets/level-walls.jpg" data-src="assets/level-walls.mp4" aria-label="A short silent clip of The Walls"></video></div>
+          <span class="wtag">Level 1</span>
+          <h3>The Walls</h3>
+          <p>Red walls, a gold gap, 20 in a row. Lean left, lean right or duck through each one.</p>
+          <a class="wgo" href="game-web/" data-play data-track="play_now_click" data-where="levels">Play now</a>
+        </li>
+        <li class="world soon">
+          <div class="phone mini"><video muted loop playsinline preload="none" poster="assets/level-crushers.jpg" data-src="assets/level-crushers.mp4" aria-label="A short silent clip of Crushers"></video></div>
+          <span class="wtag">Level 2</span>
+          <h3>Crushers</h3>
+          <p>New kinds of wall: crushers, laser grids and electric walls. The final 5 throw all of them at you.</p>
+          <span class="wsoon">Coming soon</span>
+        </li>
+        <li class="world soon">
+          <div class="phone mini"><video muted loop playsinline preload="none" poster="assets/level-tunnel.jpg" data-src="assets/level-tunnel.mp4" aria-label="A short silent clip of The Tunnel"></video></div>
+          <span class="wtag">New world</span>
+          <h3>The Tunnel</h3>
+          <p>A round tunnel in place of the corridor. Grab the 10 rings on the way, and keep them: a hit costs you one.</p>
+          <span class="wsoon">Coming soon</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band moves-band dotted">
     <div class="wrap">
       <p class="label">How to play</p>
@@ -1130,6 +1177,21 @@
       timer = setTimeout(function () { b.textContent = label; b.classList.remove('copied'); }, 1600);
     });
   });
+})();
+</script>
+<script>
+// "Pick a level": each clip is fetched and played only while its phone is on screen.
+(function () {
+  var vids = document.querySelectorAll('.world video');
+  if (!vids.length || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: .35 });
+  [].forEach.call(vids, function (v) { io.observe(v); });
 })();
 </script>
 <script type="module">
